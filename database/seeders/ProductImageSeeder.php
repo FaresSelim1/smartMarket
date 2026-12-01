@@ -7,7 +7,6 @@ use App\Models\ProductImage;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use RuntimeException;
 
 class ProductImageSeeder extends Seeder
 {
@@ -41,7 +40,8 @@ class ProductImageSeeder extends Seeder
 
             $path = 'products/'.$filename;
             if (!$disk->exists($path)) {
-                throw new RuntimeException("Seed product image is missing: {$path}");
+                $this->command?->warn("Seed product image is missing: {$path}");
+                continue;
             }
 
             ProductImage::create([
